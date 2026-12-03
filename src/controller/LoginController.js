@@ -22,9 +22,13 @@ export function useLoginController() {
   );
 
   /** GET /logout -> redirect:/ */
-  const logOut = useCallback(() => {
-    setVisitor(User.anonymous());
-    navigate('/');
+  const logOut = useCallback(async () => {
+    try {
+      await dataAccess.userDao.logout();
+    } finally {
+      setVisitor(User.anonymous());
+      navigate('/');
+    }
   }, [setVisitor, navigate]);
 
   return { logIn, logOut };

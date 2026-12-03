@@ -1,5 +1,6 @@
-import { createContext, useCallback, useContext, useMemo, useState } from 'react';
+import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import User from '../model/User.js';
+import dataAccess from '../config/DataAccessConfig.js';
 
 /**
  * HttpSession equivalent: holds the "Visitor" attribute for the browser tab.
@@ -29,6 +30,18 @@ export function SessionProvider({ children }) {
       /* session storage unavailable */
     }
   }, []);
+
+  // With a backend, trust the server session over the copy kept in this tab.
+  useEffect(() => {
+    dataAccess.userDao
+      .currentUser()
+      .then((user) => {
+        if (user !== undefined) setVisitor(user ?? User.anonymous());
+      })
+      .catch(() => {
+        /* API unreachable: keep the local view; writes will fail visibly */
+      });
+  }, [setVisitor]);
 
   const value = useMemo(() => ({ visitor, setVisitor }), [visitor, setVisitor]);
   return <SessionContext.Provider value={value}>{children}</SessionContext.Provider>;

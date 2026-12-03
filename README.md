@@ -31,13 +31,16 @@ npm run build    # static output in dist/
 
 Copy `.env.example` to `.env`.
 
-- **No `VITE_API_URL`** (default): data is kept in the browser's `localStorage`, with sample
-  rows to start from. Admin login uses `VITE_ADMIN_USERNAME` / `VITE_ADMIN_PASSWORD`.
-  This is for demos and development only: client-side credentials are not secure, and each
-  browser has its own data.
-- **`VITE_API_URL` set**: DAOs call a REST backend instead:
-  `GET/POST /blog`, `GET/DELETE /blog/:id`, `GET/POST /events`, `DELETE /events/:id`,
-  `POST /login` → `{ id, username, name }` (or 401). Requests are sent with cookies.
+- **`VITE_API_URL` set** (recommended): data lives in the Spring Boot API in [`server/`](server/README.md),
+  which uses H2 locally and RDS PostgreSQL on AWS. For local work:
+  ```bash
+  (cd server && mvn spring-boot:run)     # API on :8080, login admin/admin
+  echo VITE_API_URL=http://localhost:8080/api > .env
+  npm run dev
+  ```
+- **No `VITE_API_URL`**: data is kept in the browser's `localStorage`, with sample rows.
+  Admin login uses `VITE_ADMIN_USERNAME` / `VITE_ADMIN_PASSWORD`. Demo/offline use only:
+  client-side credentials are not secure, and each browser has its own data.
 
 Admin pages (`/addBlogPost`, `/addEvent`) need a login, which you reach at `/login`.
 

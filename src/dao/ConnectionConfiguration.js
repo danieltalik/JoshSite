@@ -66,12 +66,13 @@ export class HttpDataSource {
   }
 
   async request(path, options = {}) {
+    const { nullOn401, ...init } = options;
     const res = await this.fetch(`${this.baseUrl}/${path}`, {
       credentials: 'include',
-      headers: { 'Content-Type': 'application/json' },
-      ...options,
+      headers: init.body ? { 'Content-Type': 'application/json' } : {},
+      ...init,
     });
-    if (res.status === 404) return null;
+    if (res.status === 404 || (res.status === 401 && nullOn401)) return null;
     if (!res.ok) throw new Error(`${options.method ?? 'GET'} ${path} failed: ${res.status}`);
     return res.status === 204 ? null : res.json();
   }
@@ -92,7 +93,21 @@ export class HttpDataSource {
     return this.request(`${table}/${encodeURIComponent(id)}`, { method: 'DELETE' });
   }
 
+  /** Returns the user, or null on bad credentials (401). */
   login(username, password) {
-    return this.request('login', { method: 'POST', body: JSON.stringify({ username, password }) });
+    return this.request('login', {
+      method: 'POST',
+      body: JSON.stringify({ username, password }),
+      nullOn401: true,
+    });
+  }
+
+  logout() {
+    return this.request('logout', { method: 'POST' });
+  }
+
+  /** The user for the current session cookie, or null if it has expired. */
+  currentUser() {
+    return this.request('me', { nullOn401: true });
   }
 }

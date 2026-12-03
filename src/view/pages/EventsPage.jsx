@@ -12,7 +12,11 @@ export default function EventsPage({ past = false }) {
   const { deleteEvent } = useAdminActions();
 
   const handleDelete = async (id) => {
-    await deleteEvent(id);
+    try {
+      await deleteEvent(id);
+    } catch {
+      window.alert('Could not delete the event. Your login may have expired.');
+    }
     reload();
   };
 

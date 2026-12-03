@@ -11,7 +11,11 @@ export default function BlogPage() {
 
   const handleDelete = async (id) => {
     if (!window.confirm('Are you sure you want to delete this blog post?')) return;
-    await deleteBlog(id);
+    try {
+      await deleteBlog(id);
+    } catch {
+      window.alert('Could not delete the post. Your login may have expired.');
+    }
     reload();
   };
 

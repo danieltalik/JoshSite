@@ -22,4 +22,19 @@ export default class UserDAO {
     }
     return null;
   }
+
+  /** Ends the server session (no-op for the local datasource). */
+  async logout() {
+    if (typeof this.ds.logout === 'function') await this.ds.logout();
+  }
+
+  /**
+   * The logged-in user according to the backend, or null if the session expired.
+   * Returns undefined for the local datasource, meaning "no server to ask".
+   */
+  async currentUser() {
+    if (typeof this.ds.currentUser !== 'function') return undefined;
+    const row = await this.ds.currentUser();
+    return row ? new User({ ...row, loggedIn: true }) : null;
+  }
 }
