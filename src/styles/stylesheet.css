@@ -1,0 +1,153 @@
+/* Carried over from the old static/CSS/stylesheet.css, minus the Bootstrap dependency. */
+:root {
+  --accent: #00a0c6;
+  --link: #214cea;
+  --title: #d00;
+  --border: #ddd;
+  --text: #212529;
+  --bg: #fff;
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 0 16px 32px;
+  color: var(--text);
+  background: var(--bg);
+  font-family: 'Roboto', system-ui, sans-serif;
+  line-height: 1.5;
+}
+
+h1 {
+  font-family: 'Monoton', cursive;
+  color: var(--title);
+  text-align: center;
+  font-size: clamp(32px, 8vw, 50px);
+  font-weight: 400;
+  margin: 16px 0 0;
+}
+
+h3 { font-family: 'Roboto', sans-serif; font-weight: 700; text-align: center; }
+h4, h6 { margin: 8px 0; }
+p { font-family: 'Merriweather', serif; font-size: 14px; }
+
+a { color: inherit; text-decoration: none; }
+a:hover { color: var(--accent); }
+.site-title:hover h1 { opacity: 0.85; }
+
+/* ---- top nav ---- */
+.topnav {
+  position: relative;
+  padding-bottom: 10px;
+  text-align: center;
+}
+.topnav a,
+.topnav .link-button {
+  padding: 0 10px 0 0;
+  display: inline;
+  font-size: 17px;
+}
+.topnav a.active { color: var(--accent); }
+.topnav .icon { display: none; }
+
+.link-button,
+.topnav .icon {
+  background: none;
+  border: 0;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+.link-button:hover,
+.topnav .icon:hover { color: var(--accent); }
+
+@media (max-width: 600px) {
+  .topnav { text-align: left; min-height: 34px; }
+  .topnav a:not(:first-of-type),
+  .topnav .link-button { display: none; }
+  .topnav .icon { display: block; position: absolute; right: 0; top: 0; font-size: 22px; }
+  .topnav.responsive a,
+  .topnav.responsive .link-button { display: block; padding: 4px 0; text-align: left; }
+}
+
+@media (max-width: 991px) {
+  #tagline { display: none; }
+}
+
+/* ---- content ---- */
+.al { padding-bottom: 10px; text-align: center; }
+.textBorder {
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 5px 12px;
+  width: 85%;
+  margin: 0 auto;
+}
+.card { margin-bottom: 12px; }
+.moreInfo { color: var(--link); }
+.error { color: #b00020; text-align: center; }
+.preserve-lines { white-space: pre-line; }
+
+.bio { overflow: auto; }
+#bioImage {
+  float: left;
+  width: 40%;
+  max-width: 420px;
+  height: auto;
+  padding: 0 12px 5px 0;
+}
+@media (max-width: 991px) {
+  .textBorder { width: 100%; }
+  #bioImage { float: none; display: block; width: 100%; margin: 0 auto 8px; padding: 0; }
+}
+
+.hero-image {
+  background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('/images/tropical.jpg');
+  height: 60vh;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  border-radius: 4px;
+}
+
+/* ---- forms ---- */
+.admin-form,
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 720px;
+  margin: 0 auto;
+}
+.login-form { max-width: 320px; }
+.admin-form label { display: flex; flex-direction: column; gap: 4px; font-weight: 700; }
+.admin-form label.checkbox { flex-direction: row; align-items: center; gap: 8px; font-weight: 400; }
+input,
+textarea {
+  font: inherit;
+  padding: 6px 8px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  width: 100%;
+}
+input[type='checkbox'] { width: auto; }
+
+.btn {
+  font: inherit;
+  padding: 6px 14px;
+  border-radius: 4px;
+  cursor: pointer;
+  border: 1px solid #dc3545;
+  background: transparent;
+  color: #dc3545;
+}
+.btn:hover { background: #dc3545; color: #fff; }
+.btn:disabled { opacity: 0.6; cursor: default; }
+
+/* Replaces the jQuery body fadeIn(350) */
+.fade-in { animation: fade-in 350ms ease-in; }
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .fade-in { animation: none; } }

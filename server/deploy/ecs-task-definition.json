@@ -1,0 +1,46 @@
+{
+  "family": "joshsite-api",
+  "networkMode": "awsvpc",
+  "requiresCompatibilities": ["FARGATE"],
+  "runtimePlatform": { "operatingSystemFamily": "LINUX", "cpuArchitecture": "X86_64" },
+  "cpu": "512",
+  "memory": "1024",
+  "executionRoleArn": "arn:aws:iam::<ACCOUNT_ID>:role/joshsite-api-execution",
+  "taskRoleArn": "arn:aws:iam::<ACCOUNT_ID>:role/joshsite-api-task",
+  "containerDefinitions": [
+    {
+      "name": "joshsite-api",
+      "image": "<ACCOUNT_ID>.dkr.ecr.<REGION>.amazonaws.com/joshsite-api:<TAG>",
+      "essential": true,
+      "portMappings": [{ "containerPort": 8080, "protocol": "tcp" }],
+      "environment": [
+        { "name": "SPRING_PROFILES_ACTIVE", "value": "aws" },
+        { "name": "DB_HOST", "value": "<RDS_ENDPOINT>" },
+        { "name": "DB_NAME", "value": "joshsite" },
+        { "name": "APP_CORS_ALLOWED_ORIGINS", "value": "https://<SITE_DOMAIN>" },
+        { "name": "TZ", "value": "America/New_York" }
+      ],
+      "secrets": [
+        { "name": "DB_USERNAME", "valueFrom": "<RDS_MASTER_SECRET_ARN>:username::" },
+        { "name": "DB_PASSWORD", "valueFrom": "<RDS_MASTER_SECRET_ARN>:password::" },
+        { "name": "APP_ADMIN_PASSWORD", "valueFrom": "<ADMIN_SECRET_ARN>" }
+      ],
+      "healthCheck": {
+        "command": ["CMD-SHELL", "wget -qO- http://localhost:8080/actuator/health/liveness || exit 1"],
+        "interval": 30,
+        "timeout": 5,
+        "retries": 3,
+        "startPeriod": 60
+      },
+      "stopTimeout": 30,
+      "logConfiguration": {
+        "logDriver": "awslogs",
+        "options": {
+          "awslogs-group": "/ecs/joshsite-api",
+          "awslogs-region": "<REGION>",
+          "awslogs-stream-prefix": "api"
+        }
+      }
+    }
+  ]
+}
